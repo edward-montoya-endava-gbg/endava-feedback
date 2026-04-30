@@ -1,0 +1,72 @@
+{
+  "$schema_comment": "Declares which note fields accept bilingual (English/Spanish) input and how the polisher / validator should handle them. Schema is documented in polished-note-spec.md under Rule-ID SPEC-BILINGUAL-01. See FR10, FR29.",
+  "version": "1.0.0",
+  "target_language": "en",
+  "source_languages": ["en", "es"],
+  "fields": {
+    "frontmatter.author": {
+      "policy": "english_only",
+      "description": "Manager-id; ASCII slug; never translated.",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "frontmatter.date": {
+      "policy": "english_only",
+      "description": "ISO 8601 date; never translated.",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "frontmatter.name": {
+      "policy": "mixed_allowed",
+      "description": "Person display name; preserve as-is; do not translate proper nouns."
+    },
+    "frontmatter.role": {
+      "policy": "english_only",
+      "description": "Endava role string (e.g., Developer, Designer); English-only by convention."
+    },
+    "frontmatter.grade": {
+      "policy": "english_only",
+      "description": "Endava grade code (JT, TL, ST, EN, SE, CL, SC) per grade-hierarchy-reference.md; never translated.",
+      "pattern": "^(JT|TL|ST|EN|SE|CL|SC)$"
+    },
+    "frontmatter.squad": {
+      "policy": "mixed_allowed",
+      "description": "Squad name; preserve as-is."
+    },
+    "frontmatter.line-manager": {
+      "policy": "english_only",
+      "description": "Manager-id slug; never translated.",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "body.description": {
+      "policy": "mixed_allowed",
+      "description": "Daily-note context section. Polisher MAY normalize to target_language during /polish; raw input may be ES, EN, or mixed."
+    },
+    "body.feedback.behavior": {
+      "policy": "mixed_allowed",
+      "description": "Observation behavior field. Polisher normalizes to target_language. Preserves meaning; no embellishment per bilingual-input-reference.md."
+    },
+    "body.feedback.context": {
+      "policy": "mixed_allowed",
+      "description": "Observation context field. Polisher normalizes to target_language."
+    },
+    "body.feedback.impact": {
+      "policy": "mixed_allowed",
+      "description": "Observation impact field. Polisher normalizes to target_language."
+    },
+    "body.cds-feedback": {
+      "policy": "english_only",
+      "description": "Final CDS-feedback section in people-notes. /feedback writes English only — platform-ready output."
+    }
+  },
+  "spanish_fragment_patterns": [
+    "\\b(el|la|los|las|un|una|y|pero|porque|que|cuando|durante|antes|después)\\s",
+    "\\b(es|son|está|están|fue|fueron|ha|han|hay)\\s",
+    "ción\\b",
+    "miento\\b",
+    "\\b(muy|también|sin|con|sobre|entre)\\s"
+  ],
+  "translation_examples": [
+    {"es": "muy responsable con sus asignaciones", "en": "responsible and dependable in assigned work"},
+    {"es": "levanta riesgos a tiempo", "en": "raises risks in a timely manner"},
+    {"es": "propone mejoras", "en": "proposes improvements"}
+  ]
+}

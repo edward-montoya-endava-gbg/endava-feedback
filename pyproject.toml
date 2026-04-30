@@ -1,0 +1,15 @@
+[project]
+name = "cds-feedback-generator"
+version = "0.1.0"
+description = "Endava CDS feedback generator: vault contract + /polish, /check-notes, /feedback skills"
+requires-python = ">=3.11"
+# pyyaml is the only third-party dep in v1: validate-spec.sh extracts fenced YAML blocks
+# from polished-note-spec.md, and a real YAML parser is the boring choice over multi-line regex.
+# See PRD § Implementation Profile / Dependency Surface and FR36/AR3.
+dependencies = [
+    "pyyaml>=6.0",
+]
+
+[tool.uv]
+# UV-managed venv. All Python invocations go through `uv run`. See AR2.
+package = false

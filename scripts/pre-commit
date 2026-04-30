@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# scripts/pre-commit — local pre-commit hook for cds-feedback-generator.
+#
+# Install with:
+#   cp scripts/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+#
+# Behavior:
+#   - If the staged change set touches polished-note-spec.md, run scripts/validate-spec.sh.
+#   - On non-zero from validate-spec.sh, the commit is blocked.
+#   - The hook is **optional-local, mandatory-CI** per FR37 / NFR-M4 — CI re-runs the
+#     same validate-spec.sh as a hard gate, so skipping the local install only loses you
+#     a fast-feedback pass; you cannot smuggle a malformed rule into main.
+#
+# See FR30, FR37, NFR-M4.
+
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel)"
+cd "${repo_root}"
+
+# Run validate-spec.sh whenever polished-note-spec.md is in the staged change set.
+spec_path="polished-note-spec.md"
+if git diff --cached --name-only | grep -Fxq "${spec_path}"; then
+  echo "pre-commit: ${spec_path} changed — running validate-spec.sh ..."
+  if ! ./scripts/validate-spec.sh "${spec_path}"; then
+    echo "pre-commit: validate-spec.sh FAILED — commit blocked." >&2
+    echo "pre-commit: fix the offending rule(s) above, re-stage, and re-commit." >&2
+    exit 1
+  fi
+fi
+
+# Run validate-spec.sh whenever the validator itself changes — protects against the
+# silent-regression mode where the validator stops detecting malformed rules.
+for f in scripts/validate-spec.sh scripts/validate_spec.py; do
+  if git diff --cached --name-only | grep -Fxq "${f}"; then
+    echo "pre-commit: ${f} changed — running validate-spec.sh as smoke test ..."
+    if ! ./scripts/validate-spec.sh; then
+      echo "pre-commit: validate-spec.sh smoke test FAILED — commit blocked." >&2
+      exit 1
+    fi
+    break
+  fi
+done
+
+exit 0

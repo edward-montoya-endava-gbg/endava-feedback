@@ -1,0 +1,49 @@
+# Per-manager local validation state — rolling, gitignored (NFR-S3, FR39)
+notes/_pending-validation-*.md
+
+# Personal Claude Code overrides — pattern follows .env / .env.local
+.claude/settings.local.json
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Python / UV — non-repo-friendly artifacts
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+.cache
+*.egg-info/
+*.egg
+dist/
+build/
+.python-version
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Bmad framework — installed tooling, not project deliverables
+_bmad/
+.claude/skills/bmad-*/
+.agents/skills/bmad-*/
+
+# Bmad output — ignore everything except project deliverables (FR34/FR35
+# require retrospectives committed; planning-artifacts drive this build).
+# Drop the negations below if you want the whole tree gone.
+_bmad-output/*
+
+# Obsidian per-user workspace
+.obsidian/workspace*
